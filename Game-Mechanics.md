@@ -36,6 +36,11 @@ You get **500 turns per day**, restored at the daily reset (midnight in the serv
 
 Warp cost is the single biggest practical difference between hulls. A Wasp at 2 turns per warp covers five times the ground of a Gravewell at 15.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/guide/map.png" alt="The galaxy map" width="820">
+  <br><em>The galaxy map shows sectors you've visited (with port classes) and their neighbours. Scroll to zoom, drag to pan, click a sector to plot a course.</em>
+</p>
+
 ---
 
 ## Port pricing
@@ -56,6 +61,11 @@ A port's class fixes which commodities it handles and which way:
 | 8 | Buys | Buys | Buys |
 
 Classes 1–3 are ~60% of all ports, so the bread-and-butter routes pair a port that sells what its neighbour buys. Class 0 is a hardware depot and class 9 is Keystone Station; neither trades commodities.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/guide/port.png" alt="A class 3 port" width="380">
+  <br><em>A class 3 port: it sells Fuel Ore and buys Organics and Equipment.</em>
+</p>
 
 ### The price curve
 
@@ -91,6 +101,11 @@ Each daily reset restores **10% of every slot's capacity**. Capacity per slot is
 ## Haggling
 
 Every trade is a negotiation. The port shows a quote it will always accept; hidden behind it is a better price it *will* go to if you ask well.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/guide/haggle.png" alt="The port's offer" width="380">
+  <br><em>The port's offer. Type your own price and press Counter-offer, or accept.</em>
+</p>
 
 **Haggle room** grows with experience and then plateaus:
 
@@ -167,11 +182,16 @@ Destroying a ship earns **25 XP** and **+25 alignment**, and pays out any [bount
 | Offensive | Attack anyone entering. Commits up to `1.25 × (max shields + max fighters)` of the owner's hull |
 | Toll | Charge passage — **5 credits per fighter** — instead of attacking |
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/guide/sector.png" alt="Blocked by toll fighters" width="560">
+  <br><em>Blocked by toll fighters, with a Maw raider and another trader in the sector.</em>
+</p>
+
 You can always retreat to the sector you came from, whatever is blocking the way forward. `prevSector` is tracked for exactly that reason, so a blockade can trap you in place but never strand you with no legal move.
 
-**Burst mines** (internally `armid`): each has a **50% chance** to detonate when a ship enters, doing **50 damage** apiece. Damage hits shields first, then fighters. By default mines **cannot destroy a hull** (`minesCanDestroy: false`) — they strip you and leave you drifting. Up to 99 mines per sector, 50 carried per type.
+<img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/icon_armid.png" alt="" width="22"> **Burst mines** (internally `armid`): each has a **50% chance** to detonate when a ship enters, doing **50 damage** apiece. Damage hits shields first, then fighters. By default mines **cannot destroy a hull** (`minesCanDestroy: false`) — they strip you and leave you drifting. Up to 99 mines per sector, 50 carried per type.
 
-**Limpet mines** attach to a hull and report that ship's position to whoever laid them, indefinitely. Removal costs **5,000 credits** at Keystone Station. If you're being hunted with uncanny accuracy, this is why.
+<img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/icon_limpet.png" alt="" width="22"> **Limpet mines** attach to a hull and report that ship's position to whoever laid them, indefinitely. Removal costs **5,000 credits** at Keystone Station. If you're being hunted with uncanny accuracy, this is why.
 
 ---
 
@@ -240,15 +260,15 @@ At **500 alignment** you can request a commission from the Authority office, whi
 
 Seven classes. `ratio` is **colonists needed per 1 unit per day** — *lower is better*:
 
-| Class | Type | Ore | Organics | Equipment | Max colonists | Fighter divisor |
-| --- | --- | --- | --- | --- | --- | --- |
-| **M** | Earth-like | 3 | 7 | 13 | 30,000 | 10 |
-| **K** | Desert | 2 | 100 | 500 | 40,000 | 15 |
-| **O** | Oceanic | 20 | 2 | 100 | 200,000 | 15 |
-| **L** | Mountainous | 2 | 5 | 20 | 40,000 | 12 |
-| **C** | Glacial | 50 | 100 | 500 | 100,000 | 25 |
-| **H** | Volcanic | 1 | — | 500 | 100,000 | 50 |
-| **U** | Gaseous | — | — | — | 3,000 | — |
+| | Class | Type | Ore | Organics | Equipment | Max colonists | Fighter divisor |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/planet_m.png" alt="Class M" width="52"> | **M** | Earth-like | 3 | 7 | 13 | 30,000 | 10 |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/planet_k.png" alt="Class K" width="52"> | **K** | Desert | 2 | 100 | 500 | 40,000 | 15 |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/planet_o.png" alt="Class O" width="52"> | **O** | Oceanic | 20 | 2 | 100 | 200,000 | 15 |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/planet_l.png" alt="Class L" width="52"> | **L** | Mountainous | 2 | 5 | 20 | 40,000 | 12 |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/planet_c.png" alt="Class C" width="52"> | **C** | Glacial | 50 | 100 | 500 | 100,000 | 25 |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/planet_h.png" alt="Class H" width="52"> | **H** | Volcanic | 1 | — | 500 | 100,000 | 50 |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/planet_u.png" alt="Class U" width="52"> | **U** | Gaseous | — | — | — | 3,000 | — |
 
 **M is the all-rounder** — the only class that produces all three commodities at a sane rate. **H is the Fuel Ore engine** at 1 colonist per unit per day. **O scales**: 200,000 colonists and excellent Organics. **U produces nothing** and is the rarest; its only value is as a citadel site.
 
@@ -270,7 +290,12 @@ k = (half − (total − half) × 0.5) / total              beyond that
 
 Colonists come from **Cradle** (sector 1), which regenerates **750 per day** up to a pool of 100,000. That's the real constraint on an empire: not credits, but the colonist supply.
 
-Up to 5 planets per sector. A Genesis device costs **25,000 credits**, you can carry 5, and deploying one takes a turn.
+<img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/icon_genesis.png" alt="" width="22"> Up to 5 planets per sector. A Genesis device costs **25,000 credits**, you can carry 5, and deploying one takes a turn.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/guide/planet.png" alt="The Planet tab" width="400">
+  <br><em>The Planet tab: colonists and what they make, storage, citadel, treasury and defenses.</em>
+</p>
 
 ---
 
@@ -278,14 +303,16 @@ Up to 5 planets per sector. A Genesis device costs **25,000 credits**, you can c
 
 Six levels, built one at a time over several days. Each level needs colonists **present** (a requirement, not a payment) plus Fuel Ore, Organics and Equipment **consumed**.
 
-| Level | Name | Gives you |
-| --- | --- | --- |
-| 1 | Planetary Treasury | Stores credits, pays **2% daily interest** |
-| 2 | Combat Control Computer | Planet fighters fight at **2:1 attacking, 3:1 defending** |
-| 3 | Quasar Cannon | Fires on enemy ships in the sector, burns Fuel Ore |
-| 4 | Planetary TransWarp | Moves the planet — 400 Fuel Ore per sector |
-| 5 | Planetary Shield | Converts ship shields to planetary shields, **10:1** |
-| 6 | Interdictor Generator | Stops enemy ships leaving the sector, 500 Fuel Ore per attempt |
+| | Level | Name | Gives you |
+| --- | --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/citadel_1.png" alt="Citadel level 1" width="56"> | 1 | Planetary Treasury | Stores credits, pays **2% daily interest** |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/citadel_2.png" alt="Citadel level 2" width="56"> | 2 | Combat Control Computer | Planet fighters fight at **2:1 attacking, 3:1 defending** |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/citadel_3.png" alt="Citadel level 3" width="56"> | 3 | Quasar Cannon | Fires on enemy ships in the sector, burns Fuel Ore |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/citadel_4.png" alt="Citadel level 4" width="56"> | 4 | Planetary TransWarp | Moves the planet — 400 Fuel Ore per sector |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/citadel_5.png" alt="Citadel level 5" width="56"> | 5 | Planetary Shield | Converts ship shields to planetary shields, **10:1** |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/citadel_6.png" alt="Citadel level 6" width="56"> | 6 | Interdictor Generator | Stops enemy ships leaving the sector, 500 Fuel Ore per attempt |
+
+The citadel's art changes with each level, and it's drawn in the **sector view** for every planet — not just your own. So you can read an enemy planet's citadel level, and whether it's shielded or running an interdictor, before you commit to anything. What you *can't* see without a **planet scanner** is the actual fighter and shield counts.
 
 Costs scale with level. Given a class's published all-six total, level `L` costs `total × L/21` of each commodity and `total.colonists × L/6` colonists present:
 

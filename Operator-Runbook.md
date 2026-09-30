@@ -36,6 +36,13 @@ docker compose exec postgres psql -U sectortraders -d sectortraders \
 
 If someone else took it, promote yourself and demote them (`update users set is_admin = ...`), or wipe and start over while there's nothing to lose.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/guide/lobby.png" alt="The lobby" width="860">
+  <br><em>The lobby. Admins also see Settings links and the Create a galaxy box — if you don't see those, you aren't the admin.</em>
+</p>
+
+That's the quickest visual check: **no Settings link and no "Create a galaxy" box means you didn't get admin.**
+
 ---
 
 ## Reverse proxies
@@ -239,7 +246,7 @@ docker compose logs -f app    | grep -Ei "error|web build not found"
 | `pg-boss error` | Job scheduler trouble; resets and NPC ticks are at risk |
 | `web build not found; serving API only` | The image built without the web bundle. Players get 404s on the UI |
 
-The worker logs one line per galaxy per reset, so a daily `grep -c "daily reset done"` should equal your galaxy count.
+The worker logs one line per galaxy per reset, so a daily `grep -c "daily reset done"` should equal your galaxy count. Manual resets from the admin page don't emit it — see [below](#failure-modes) — so this count only ever reflects the scheduled job, which is what you actually want to monitor.
 
 ### Database size
 
@@ -318,13 +325,21 @@ The README's troubleshooting table covers the common ones. These are the subtler
 | Players disconnected every ~60s | nginx default `proxy_read_timeout` | Raise to 3600s |
 | Two resets in one day after an outage | Intended. `missed: "once"` makes the worker run one catch-up reset when it returns | Nothing — it's by design |
 | NPCs frozen, resets fine | `npc-tick` failing while `daily-reset` succeeds. Ticks use `retryLimit: 0`, so failures are silent and skipped | `docker compose logs worker`; check `npcsEnabled` in galaxy settings |
+| Admin "Run the daily reset now" works, but midnight never fires | The button runs in `app` and bypasses pg-boss, so it proves nothing about the scheduler | `docker compose logs worker`; check the worker is up, and that `RESET_CRON`/`TZ` are what you meant |
 | Reset ran at the wrong hour | `TZ` applies to the cron schedule. Changing `TZ` moves the reset | Set `TZ` and `RESET_CRON` together, restart `worker` |
 | Galaxy map blank, game otherwise fine | Client-side asset or PixiJS failure | Browser console; confirm `apps/web/dist` is in the image |
 | `web build not found` in logs | Image built without the web bundle | `docker compose build --no-cache app` |
 | Slow play around reset time | The reset locks every port, planet and player per galaxy | Expected; don't schedule backups at the same time |
 | Disk filling steadily | `visited` growth, or accumulated dumps | Check table sizes above; add retention to your backup script |
 
-To force a reset by hand, use the admin settings page — there's a control for it, which is also the quickest way to confirm the worker is alive.
+To force a reset by hand, use the **"Run the daily reset now"** button at the top of the galaxy's admin settings page. It refills turns, restocks ports, runs planet production and NPC restocking, and players get the usual "A new day" notification.
+
+Two things it does **not** do, both of which matter when you're diagnosing:
+
+- **It doesn't go through the worker.** The admin route calls the reset directly in the `app` process, bypassing pg-boss entirely. So a working button tells you the reset *logic* is fine — it says nothing about whether your scheduled midnight reset will fire. If the button works but midnight doesn't, the fault is in the worker or pg-boss, not in the reset.
+- **It doesn't log `daily reset done for game <id>`.** That line is emitted only by the worker's scheduled job, so your log counts stay honest and a manual reset won't mask a dead worker.
+
+It also resets **only that galaxy**, where the scheduled job resets every galaxy on the server.
 
 ---
 

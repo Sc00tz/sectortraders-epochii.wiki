@@ -59,12 +59,27 @@ Defined in exactly one file, `packages/shared/src/names.ts`, with the note *"Cha
 | **Cradle** (sector 1's world) | The sector 1 home world |
 | **Cradle / Deepstone / Ringwall Depot** | The three class-0 hardware depots |
 
+The art each port gets, from `stationSpriteFor()`:
+
+| | Port | Sprite |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/station_stardock.png" alt="Keystone Station" width="64"> | Keystone Station (class 9) | `station_stardock` |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/station_special_home.png" alt="Cradle Depot" width="64"> | Cradle Depot (class 0) | `station_special_home` |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/station_special_asteroid.png" alt="Deepstone Depot" width="64"> | Deepstone Depot (class 0) | `station_special_asteroid` |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/station_special_ring.png" alt="Ringwall Depot" width="64"> | Ringwall Depot (class 0) | `station_special_ring` |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/station_trade_port.png" alt="A trade port" width="64"> | Any ordinary port (class 1–8) | `station_trade_port` |
+
+Two artifacts of the renaming are visible right there:
+
+- **Sprite filenames weren't renamed**, so Keystone Station's art is still `station_stardock.png`. Same principle as the hull ids — only what players see changed.
+- **The depots were renamed twice.** `stationSpriteFor()` matches `/^(Deepstone|Outer)/` and `/^(Ringwall|Frontier)/`, because an earlier version of this game called them *Outer* and *Frontier*. The depot sprite is picked by matching the port's **name**, so galaxies generated before that rename would otherwise have lost their art. It's a small piece of back-compatibility that tells you these names have already changed once and may again.
+
 ### Mines
 
-| Player sees | Stored as |
-| --- | --- |
-| **burst mine** | `armid` |
-| limpet mine | `limpet` |
+| | Player sees | Stored as |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/icon_armid.png" alt="" width="30"> | **burst mine** | `armid` |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/icon_limpet.png" alt="" width="30"> | limpet mine | `limpet` |
 
 `MINE_NAME` maps between them. The internal key stayed because it's persisted in the database; only the label changed.
 
@@ -72,24 +87,24 @@ Defined in exactly one file, `packages/shared/src/names.ts`, with the note *"Cha
 
 Hull **ids keep the original reference names because they're stored in `players.ship`** — renaming one would orphan every existing save. Display names are ours. So the database and the screen disagree by design:
 
-| Internal id | Display name |
-| --- | --- |
-| `merchant_cruiser` | Tradewind |
-| `scout_marauder` | Wasp |
-| `missile_frigate` | Lancer |
-| `battleship` | Bulwark |
-| `corporate_flagship` | Magnate |
-| `colonial_transport` | Homesteader |
-| `cargotran` | Longhaul |
-| `merchant_freighter` | Coaster |
-| `imperial_starship` | Warden |
-| `havoc_gunstar` | Hellion |
-| `starmaster` | Meridian |
-| `constellation` | Harrier |
-| `tkhasi_orion` | Stiletto |
-| `tholian_sentinel` | Bastion |
-| `taurean_mule` | Burro |
-| `interdictor_cruiser` | Gravewell |
+| | Internal id | Display name |
+| --- | --- | --- |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/ship_merchant_cruiser.png" alt="Tradewind" width="56"> | `merchant_cruiser` | Tradewind |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/ship_scout_marauder.png" alt="Wasp" width="56"> | `scout_marauder` | Wasp |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/ship_missile_frigate.png" alt="Lancer" width="56"> | `missile_frigate` | Lancer |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/ship_battleship.png" alt="Bulwark" width="56"> | `battleship` | Bulwark |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/ship_corporate_flagship.png" alt="Magnate" width="56"> | `corporate_flagship` | Magnate |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/ship_colonial_transport.png" alt="Homesteader" width="56"> | `colonial_transport` | Homesteader |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/ship_cargotran.png" alt="Longhaul" width="56"> | `cargotran` | Longhaul |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/ship_merchant_freighter.png" alt="Coaster" width="56"> | `merchant_freighter` | Coaster |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/ship_imperial_starship.png" alt="Warden" width="56"> | `imperial_starship` | Warden |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/ship_havoc_gunstar.png" alt="Hellion" width="56"> | `havoc_gunstar` | Hellion |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/ship_starmaster.png" alt="Meridian" width="56"> | `starmaster` | Meridian |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/ship_constellation.png" alt="Harrier" width="56"> | `constellation` | Harrier |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/ship_tkhasi_orion.png" alt="Stiletto" width="56"> | `tkhasi_orion` | Stiletto |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/ship_tholian_sentinel.png" alt="Bastion" width="56"> | `tholian_sentinel` | Bastion |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/ship_taurean_mule.png" alt="Burro" width="56"> | `taurean_mule` | Burro |
+| <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/sprites/ship_interdictor_cruiser.png" alt="Gravewell" width="56"> | `interdictor_cruiser` | Gravewell |
 
 If you're reading a database row, a log line or an API payload, you'll see the left column. If you're reading the screen, the right. `ShipType.name` is display-only and safe to change; `ShipType.id` is not.
 

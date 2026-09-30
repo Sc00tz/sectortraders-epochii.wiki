@@ -183,7 +183,8 @@ Then:
 - New setting? It's in `SETTINGS_META`, or no admin can set it.
 - Schema change? `drizzle/meta/` is committed too.
 - Changed a rule the guide documents? Check `apps/web/src/Guide.tsx` — its tables regenerate from constants, its prose doesn't.
-- Changed the UI? Refresh the affected screenshots in `apps/web/public/guide/`.
+- Changed the UI? Refresh the affected screenshots in `apps/web/public/guide/`. **The wiki hotlinks these straight from `main`**, so a refreshed screenshot updates the wiki with no separate edit — and a renamed or deleted one breaks wiki images silently.
+- Added a ship, planet class, citadel level, gear item or corp emblem? The wiki's tables embed those sprites by filename from `apps/web/public/sprites/`. Keep the naming convention and they keep working.
 
 ## See also
 

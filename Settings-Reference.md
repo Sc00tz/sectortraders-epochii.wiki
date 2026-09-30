@@ -2,6 +2,13 @@
 
 Every galaxy carries its own complete copy of the rules, so two galaxies on the same server can play very differently. Admins edit them from the settings page in the lobby.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/guide/admin.png" alt="The per-galaxy settings page" width="860">
+  <br><em>The per-galaxy settings page. Groups match the sections below; "fixed" marks the creation-only settings.</em>
+</p>
+
+Two things on that page worth knowing before you go hunting: there's a **"Find a setting"** search box, which is faster than expanding fourteen groups, and a **"Run the daily reset now"** button, which is the quickest way to apply a queued change — or to confirm your worker is alive.
+
 ## How settings work
 
 Stored as `jsonb` on the `games` row — only your **overrides** are kept, and they're merged over the defaults on every read. Two consequences:

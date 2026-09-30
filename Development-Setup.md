@@ -50,6 +50,11 @@ You only need the worker for the daily reset and NPC movement. Without it the ga
 
 ## Becoming admin
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Sc00tz/sectortraders-epochii/main/apps/web/public/guide/login.png" alt="The sign-in screen" width="820">
+  <br><em>Sign in, or switch to Create account.</em>
+</p>
+
 **The first account registered on a fresh install becomes the admin** (`isAdmin: count === 0` in `auth.ts`). Register first, then create a galaxy from the admin panel. If you seeded a database and registered in the wrong order:
 
 ```sql
